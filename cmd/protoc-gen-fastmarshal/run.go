@@ -45,7 +45,7 @@ func (v *protoAPIVersion) Set(s string) error {
 	}
 }
 
-// specialNames defines a flag that holds a set of unique strings presenting Protobuf field names
+// specialNames defines a flag that holds a set of unique strings representing Protobuf field names
 // that are "special" in that they will collide with generated methods on Protobuf message types.
 // "Size" is a common example.
 type specialNames map[string]struct{}

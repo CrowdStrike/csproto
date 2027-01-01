@@ -88,7 +88,7 @@ func HasExtension(msg interface{}, ext interface{}) bool {
 // ClearExtension removes a proto2 extension field from msg, if it exists, delegating to the appropriate
 // underlying Protobuf API based on the concrete type of msg.
 //
-// This function panics if the provded parameters are invalid, rather than returning an error, to be
+// This function panics if the provided parameters are invalid, rather than returning an error, to be
 // consistent with the signature of the ClearExtension() functions in the underlying Protobuf runtimes.
 func ClearExtension(msg interface{}, ext interface{}) {
 	switch MsgType(msg) {
@@ -110,7 +110,7 @@ func ClearExtension(msg interface{}, ext interface{}) {
 	default:
 		panic(fmt.Sprintf("unsupported message type %T", msg))
 	}
-	// mismatched message and extension defintion types
+	// mismatched message and extension definition types
 	// - ex: a Google V2 message and a Gogo extension definition
 	panic(fmt.Sprintf("invalid proto2 extension definition type %T for a message of type %T", ext, msg))
 }
