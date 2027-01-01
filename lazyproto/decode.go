@@ -13,7 +13,7 @@ import (
 
 var (
 	// ErrNestingNotDefined is returned by [PartialDecodeResult.FieldData] when the specified tag
-	// was not supplied with a nested definitions. This will also return true for errors.Is(err, ErrTagNotFound) but is
+	// was not supplied with a nested definition. This will also return true for errors.Is(err, ErrTagNotFound) but is
 	// more specific because this means the tag nesting was not in the original decoder definition
 	ErrNestingNotDefined = fmt.Errorf("%w: the requested tag was not defined as a nested tag in the decoder", ErrTagNotFound)
 	// ErrTagNotDefined is returned by [PartialDecodeResult.FieldData] when the specified tag
@@ -120,7 +120,7 @@ func WithMaxBufferSize(n int) Option {
 // WithBufferFilterFunc can prevent slices from being cached for future reuse.
 //
 // Under the hood, decoders will use sync Pools to avoid allocations for slices.
-// If messages intermitently contain very large slices it can cause all of the cached
+// If messages intermittently contain very large slices it can cause all of the cached
 // decode results to eventually use the max slice value.
 // This may result in larger memory use than is necessary. To avoid such a scenario,
 // clients may set a BufferFilterFunction to cleanup slices based on their capacity.

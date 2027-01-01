@@ -119,7 +119,7 @@ type jsonUnmarshaler struct {
 // UnmarshalJSON satisfies the json.Unmarshaler interface.
 //
 // If the wrapped message is nil, or a non-nil interface value holding nil, this method returns an error.
-// If the message satisfies the json.Marshaler interface we delegate to it directly.  Otherwise,
+// If the message satisfies the json.Unmarshaler interface we delegate to it directly.  Otherwise,
 // this method calls the appropriate underlying runtime (Gogo vs Google V1 vs Google V2) based on
 // the message's actual type.
 func (m *jsonUnmarshaler) UnmarshalJSON(data []byte) error {
